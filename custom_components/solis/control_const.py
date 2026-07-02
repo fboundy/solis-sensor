@@ -6,8 +6,14 @@ from homeassistant.components.button import ButtonEntityDescription
 from homeassistant.components.number import NumberDeviceClass, NumberEntityDescription
 from homeassistant.components.select import SelectEntityDescription
 from homeassistant.components.sensor import SensorDeviceClass
+from homeassistant.components.switch import SwitchEntityDescription
 from homeassistant.components.time import TimeEntityDescription
-from homeassistant.const import PERCENTAGE, UnitOfElectricCurrent, UnitOfPower
+from homeassistant.const import (
+    PERCENTAGE,
+    UnitOfElectricCurrent,
+    UnitOfElectricPotential,
+    UnitOfPower,
+)
 from homeassistant.helpers.entity import DeviceInfo
 
 from .const import API_NAME, DOMAIN, EMPTY_ATTR, SERIAL
@@ -93,6 +99,12 @@ class SolisSelectEntityDescription(SelectEntityDescription):
 
 
 @dataclass
+class SolisSwitchEntityDescription(SwitchEntityDescription):
+    on_value: str = "1"
+    off_value: str = "0"
+
+
+@dataclass
 class SolisNumberEntityDescription(NumberEntityDescription):
     splitter: tuple = ()
 
@@ -114,6 +126,7 @@ CONTROL_TYPES = {
     "number": SolisNumberEntityDescription,
     "select": SolisSelectEntityDescription,
     "button": SolisButtonEntityDescription,
+    "switch": SolisSwitchEntityDescription,
 }
 
 ALL_CONTROLS = {
@@ -388,6 +401,18 @@ ALL_CONTROLS = {
                 native_step=1,
             )
         ],
+        "5947": [
+            SolisNumberEntityDescription(
+                name="Timed Charge Volt 1",
+                key="timed_charge_volt_1",
+                native_unit_of_measurement=UnitOfElectricPotential.VOLT,
+                device_class=NumberDeviceClass.VOLTAGE,
+                icon="mdi:battery-sync",
+                native_min_value=0,
+                native_max_value=100,
+                native_step=1,
+            )
+        ],
         "5946": [
             SolisTimeEntityDescription(
                 name="Timed Charge Start 1",
@@ -424,6 +449,18 @@ ALL_CONTROLS = {
                 key="timed_discharge_current_1",
                 native_unit_of_measurement=UnitOfElectricCurrent.AMPERE,
                 device_class=SensorDeviceClass.CURRENT,
+                icon="mdi:battery-sync",
+                native_min_value=0,
+                native_max_value=100,
+                native_step=1,
+            )
+        ],
+        "5966": [
+            SolisNumberEntityDescription(
+                name="Timed Discharge Volt 1",
+                key="timed_discharge_volt_1",
+                native_unit_of_measurement=UnitOfElectricPotential.VOLT,
+                device_class=NumberDeviceClass.VOLTAGE,
                 icon="mdi:battery-sync",
                 native_min_value=0,
                 native_max_value=100,
@@ -473,6 +510,18 @@ ALL_CONTROLS = {
                 native_step=1,
             )
         ],
+        "5950": [
+            SolisNumberEntityDescription(
+                name="Timed Charge Volt 2",
+                key="timed_charge_volt_2",
+                native_unit_of_measurement=UnitOfElectricPotential.VOLT,
+                device_class=NumberDeviceClass.VOLTAGE,
+                icon="mdi:battery-sync",
+                native_min_value=0,
+                native_max_value=100,
+                native_step=1,
+            )
+        ],
         "5949": [
             SolisTimeEntityDescription(
                 name="Timed Charge Start 2",
@@ -509,6 +558,18 @@ ALL_CONTROLS = {
                 key="timed_discharge_current_2",
                 native_unit_of_measurement=UnitOfElectricCurrent.AMPERE,
                 device_class=SensorDeviceClass.CURRENT,
+                icon="mdi:battery-sync",
+                native_min_value=0,
+                native_max_value=100,
+                native_step=1,
+            )
+        ],
+        "5970": [
+            SolisNumberEntityDescription(
+                name="Timed Discharge Volt 2",
+                key="timed_discharge_volt_2",
+                native_unit_of_measurement=UnitOfElectricPotential.VOLT,
+                device_class=NumberDeviceClass.VOLTAGE,
                 icon="mdi:battery-sync",
                 native_min_value=0,
                 native_max_value=100,
@@ -558,6 +619,18 @@ ALL_CONTROLS = {
                 native_step=1,
             )
         ],
+        "5953": [
+            SolisNumberEntityDescription(
+                name="Timed Charge Volt 3",
+                key="timed_charge_volt_3",
+                native_unit_of_measurement=UnitOfElectricPotential.VOLT,
+                device_class=NumberDeviceClass.VOLTAGE,
+                icon="mdi:battery-sync",
+                native_min_value=0,
+                native_max_value=100,
+                native_step=1,
+            )
+        ],
         "5952": [
             SolisTimeEntityDescription(
                 name="Timed Charge Start 3",
@@ -594,6 +667,18 @@ ALL_CONTROLS = {
                 key="timed_discharge_current_3",
                 native_unit_of_measurement=UnitOfElectricCurrent.AMPERE,
                 device_class=SensorDeviceClass.CURRENT,
+                icon="mdi:battery-sync",
+                native_min_value=0,
+                native_max_value=100,
+                native_step=1,
+            )
+        ],
+        "5974": [
+            SolisNumberEntityDescription(
+                name="Timed Discharge Volt 3",
+                key="timed_discharge_volt_3",
+                native_unit_of_measurement=UnitOfElectricPotential.VOLT,
+                device_class=NumberDeviceClass.VOLTAGE,
                 icon="mdi:battery-sync",
                 native_min_value=0,
                 native_max_value=100,
@@ -643,6 +728,18 @@ ALL_CONTROLS = {
                 native_step=1,
             )
         ],
+        "5956": [
+            SolisNumberEntityDescription(
+                name="Timed Charge Volt 4",
+                key="timed_charge_volt_4",
+                native_unit_of_measurement=UnitOfElectricPotential.VOLT,
+                device_class=NumberDeviceClass.VOLTAGE,
+                icon="mdi:battery-sync",
+                native_min_value=0,
+                native_max_value=100,
+                native_step=1,
+            )
+        ],
         "5955": [
             SolisTimeEntityDescription(
                 name="Timed Charge Start 4",
@@ -679,6 +776,18 @@ ALL_CONTROLS = {
                 key="timed_discharge_current_4",
                 native_unit_of_measurement=UnitOfElectricCurrent.AMPERE,
                 device_class=SensorDeviceClass.CURRENT,
+                icon="mdi:battery-sync",
+                native_min_value=0,
+                native_max_value=100,
+                native_step=1,
+            )
+        ],
+        "5978": [
+            SolisNumberEntityDescription(
+                name="Timed Discharge Volt 4",
+                key="timed_discharge_volt_4",
+                native_unit_of_measurement=UnitOfElectricPotential.VOLT,
+                device_class=NumberDeviceClass.VOLTAGE,
                 icon="mdi:battery-sync",
                 native_min_value=0,
                 native_max_value=100,
@@ -728,6 +837,18 @@ ALL_CONTROLS = {
                 native_step=1,
             )
         ],
+        "5959": [
+            SolisNumberEntityDescription(
+                name="Timed Charge Volt 5",
+                key="timed_charge_volt_5",
+                native_unit_of_measurement=UnitOfElectricPotential.VOLT,
+                device_class=NumberDeviceClass.VOLTAGE,
+                icon="mdi:battery-sync",
+                native_min_value=0,
+                native_max_value=100,
+                native_step=1,
+            )
+        ],
         "5958": [
             SolisTimeEntityDescription(
                 name="Timed Charge Start 5",
@@ -764,6 +885,18 @@ ALL_CONTROLS = {
                 key="timed_discharge_current_5",
                 native_unit_of_measurement=UnitOfElectricCurrent.AMPERE,
                 device_class=SensorDeviceClass.CURRENT,
+                icon="mdi:battery-sync",
+                native_min_value=0,
+                native_max_value=100,
+                native_step=1,
+            )
+        ],
+        "5982": [
+            SolisNumberEntityDescription(
+                name="Timed Discharge Volt 5",
+                key="timed_discharge_volt_5",
+                native_unit_of_measurement=UnitOfElectricPotential.VOLT,
+                device_class=NumberDeviceClass.VOLTAGE,
                 icon="mdi:battery-sync",
                 native_min_value=0,
                 native_max_value=100,
@@ -813,6 +946,18 @@ ALL_CONTROLS = {
                 native_step=1,
             )
         ],
+        "5962": [
+            SolisNumberEntityDescription(
+                name="Timed Charge Volt 6",
+                key="timed_charge_volt_6",
+                native_unit_of_measurement=UnitOfElectricPotential.VOLT,
+                device_class=NumberDeviceClass.VOLTAGE,
+                icon="mdi:battery-sync",
+                native_min_value=0,
+                native_max_value=100,
+                native_step=1,
+            )
+        ],
         "5961": [
             SolisTimeEntityDescription(
                 name="Timed Charge Start 6",
@@ -855,6 +1000,18 @@ ALL_CONTROLS = {
                 native_step=1,
             )
         ],
+        "5985": [
+            SolisNumberEntityDescription(
+                name="Timed Discharge Volt 6",
+                key="timed_discharge_volt_6",
+                native_unit_of_measurement=UnitOfElectricPotential.VOLT,
+                device_class=NumberDeviceClass.VOLTAGE,
+                icon="mdi:battery-sync",
+                native_min_value=0,
+                native_max_value=100,
+                native_step=1,
+            )
+        ],
         "5987": [
             SolisTimeEntityDescription(
                 name="Timed Discharge Start 6",
@@ -872,6 +1029,91 @@ ALL_CONTROLS = {
                 name="Update Timed Discharge 6",
                 key="update_timed_discharge_6",
             ),
+        ],
+        # ======================= Time Slot Switches ======================
+        "5916": [
+            SolisSwitchEntityDescription(
+                name="Charge Time Slot 1 Switch",
+                key="charge_time_slot_1_switch",
+                icon="mdi:dip-switch",
+            )
+        ],
+        "5917": [
+            SolisSwitchEntityDescription(
+                name="Charge Time Slot 2 Switch",
+                key="charge_time_slot_2_switch",
+                icon="mdi:dip-switch",
+            )
+        ],
+        "5918": [
+            SolisSwitchEntityDescription(
+                name="Charge Time Slot 3 Switch",
+                key="charge_time_slot_3_switch",
+                icon="mdi:dip-switch",
+            )
+        ],
+        "5919": [
+            SolisSwitchEntityDescription(
+                name="Charge Time Slot 4 Switch",
+                key="charge_time_slot_4_switch",
+                icon="mdi:dip-switch",
+            )
+        ],
+        "5920": [
+            SolisSwitchEntityDescription(
+                name="Charge Time Slot 5 Switch",
+                key="charge_time_slot_5_switch",
+                icon="mdi:dip-switch",
+            )
+        ],
+        "5921": [
+            SolisSwitchEntityDescription(
+                name="Charge Time Slot 6 Switch",
+                key="charge_time_slot_6_switch",
+                icon="mdi:dip-switch",
+            )
+        ],
+        "5922": [
+            SolisSwitchEntityDescription(
+                name="Discharge Time Slot 1 Switch",
+                key="discharge_time_slot_1_switch",
+                icon="mdi:dip-switch",
+            )
+        ],
+        "5923": [
+            SolisSwitchEntityDescription(
+                name="Discharge Time Slot 2 Switch",
+                key="discharge_time_slot_2_switch",
+                icon="mdi:dip-switch",
+            )
+        ],
+        "5924": [
+            SolisSwitchEntityDescription(
+                name="Discharge Time Slot 3 Switch",
+                key="discharge_time_slot_3_switch",
+                icon="mdi:dip-switch",
+            )
+        ],
+        "5925": [
+            SolisSwitchEntityDescription(
+                name="Discharge Time Slot 4 Switch",
+                key="discharge_time_slot_4_switch",
+                icon="mdi:dip-switch",
+            )
+        ],
+        "5926": [
+            SolisSwitchEntityDescription(
+                name="Discharge Time Slot 5 Switch",
+                key="discharge_time_slot_5_switch",
+                icon="mdi:dip-switch",
+            )
+        ],
+        "5927": [
+            SolisSwitchEntityDescription(
+                name="Discharge Time Slot 6 Switch",
+                key="discharge_time_slot_6_switch",
+                icon="mdi:dip-switch",
+            )
         ],
     },
     False: {

@@ -39,6 +39,7 @@ PLATFORMS = [
     Platform.NUMBER,
     Platform.TIME,
     Platform.BUTTON,
+    Platform.SWITCH,
 ]
 
 CONTROL_PLATFORMS = [
@@ -46,6 +47,7 @@ CONTROL_PLATFORMS = [
     Platform.NUMBER,
     Platform.TIME,
     Platform.BUTTON,
+    Platform.SWITCH,
 ]
 
 
